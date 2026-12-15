@@ -25,49 +25,49 @@ def get_db():
 @app.route("/")
 def index():
     db = get_db()
-    knihy = db.execute(
-        "SELECT id, nazev, autor, rok, dostupna FROM knihy ORDER BY nazev"
+    hry = db.execute(
+        "SELECT id, nazev, pocet_hracu, zanr, dostupnost FROM hry ORDER BY nazev"
     ).fetchall()
     db.close()
-    return render_template("index.html", knihy=knihy)
+    return render_template("index.html", hry=hry)
 
 
-@app.route("/ctenari")
-def ctenari():
+@app.route("/hraci")
+def hraci():
     db = get_db()
-    ctenari = db.execute(
-        "SELECT id, jmeno, trida FROM ctenari ORDER BY jmeno"
+    hraci = db.execute(
+        "SELECT id, jmeno, prijmeni FROM hraci ORDER BY jmeno"
     ).fetchall()
     db.close()
-    return render_template("ctenari.html", ctenari=ctenari)
+    return render_template("hraci.html", hraci=hraci)
 
 
 
 # ---------- Detail: READ jednoho záznamu podle id v URL ----------
-@app.route("/kniha/<int:kniha_id>")
-def kniha(kniha_id):
+@app.route("/hra/<int:hra_id>")
+def hra(hra_id):
     db = get_db()
-    kniha = db.execute(
-        "SELECT * FROM knihy WHERE id = ?", (kniha_id,)
+    hra = db.execute(
+        "SELECT * FROM hry WHERE id = ?", (hra_id,)
     ).fetchone()
 
-    if kniha is None:
+    if hra is None:
         db.close()
-        abort(404)  # kniha s tímto id neexistuje
+        abort(404)  # hra s tímto id neexistuje
 
     # JOIN: místo čísla ctenar_id chceme zobrazit jméno čtenáře
     vypujcky = db.execute(
         """
-        SELECT v.datum_vypujcky, c.jmeno, c.trida
+        SELECT v.datum_vypujcky, c.jmeno, c.prijmeni
         FROM vypujcky AS v
-        JOIN ctenari AS c ON c.id = v.ctenar_id
-        WHERE v.kniha_id = ?
+        JOIN hraci AS c ON c.id = v.hrac_id
+        WHERE v.hra_id = ?
         ORDER BY v.datum_vypujcky DESC
         """,
-        (kniha_id,),
+        (hra_id,),
     ).fetchall()
     db.close()
-    return render_template("kniha.html", kniha=kniha, vypujcky=vypujcky)
+    return render_template("hra.html", hra=hra, vypujcky=vypujcky)
 
 
 # ---------- Seznam s JOINem přes tři tabulky ----------
@@ -76,10 +76,10 @@ def vypujcky():
     db = get_db()
     radky = db.execute(
         """
-        SELECT v.datum_vypujcky, k.id AS kniha_id, k.nazev, c.jmeno, c.trida
+        SELECT v.datum_vypujcky, h.id AS hra_id, h.nazev, c.jmeno, c.prijmeni
         FROM vypujcky AS v
-        JOIN knihy   AS k ON k.id = v.kniha_id
-        JOIN ctenari AS c ON c.id = v.ctenar_id
+        JOIN hry   AS h ON h.id = v.hra_id
+        JOIN hraci AS c ON c.id = v.hrac_id
         ORDER BY v.datum_vypujcky DESC
         """
     ).fetchall()

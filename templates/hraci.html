@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block obsah %}
+<h1>Hráči</h1>
+
+<table>
+    <tr>
+        <th>Jméno</th>
+        
+    </tr>
+
+    {% for hrac in hraci %}
+    <tr>
+        <td>{{ hrac['jmeno'] }} {{ hrac['prijmeni'] }}</td>
+        
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

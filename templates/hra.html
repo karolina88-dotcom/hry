@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulek %}{{ hra['nazev'] }}{% endblock %}
+
+{% block obsah %}
+<h1>{{ hra['nazev'] }}</h1>
+
+<dl>
+    <dt>Počet hráčů</dt>   <dd>{{ hra['pocet_hracu'] }}</dd>
+    <dt>Žánr</dt>         <dd>{{ hra['zanr'] }}</dd>
+    <dt>Dostupnost</dt>   <dd>{{ hra['dostupnost'] }}</dd>
+</dl>
+
+<h2>Historie výpůjček</h2>
+{% if vypujcky %}
+<table>
+    <tr><th>Datum</th><th>Hráč</th></tr>
+    {% for v in vypujcky %}
+    <tr>
+        <td>{{ v['datum_vypujcky'] }}</td>
+        <td>{{ v['jmeno'] }} {{ v['prijmeni'] }}</td>
+        
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Hra zatím nebyla půjčena.</p>
+{% endif %}
+
+<p><a href="{{ url_for('index') }}">← zpět na seznam</a></p>
+{% endblock %}

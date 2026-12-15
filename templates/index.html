@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block obsah %}
+<h1>Hry</h1>
+
+<table>
+    <tr>
+        <th>Název</th>
+        <th>Počet hráčů</th>
+        <th>Žánr</th>
+        <th>Dostupnost</th>
+    </tr>
+    {% for hra in hry %}
+    <tr>
+        <td><a href="{{ url_for('hra', hra_id=hra['id']) }}">{{ hra['nazev'] }}</a></td>
+        <td>{{ hra['pocet_hracu'] }}</td>
+        <td>{{ hra['zanr'] }}</td>
+        <td>{% if hra['dostupnost'] %}✅ dostupná{% else %}⛔ půjčená{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>Celkem her: {{ hry | length }}</p>
+{% endblock %}
