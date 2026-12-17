@@ -22,7 +22,7 @@
 </table>
 
 <p>Přidání nové hry</p>
-<form method="POST">
+<form method="POST" action="{{ url_for('nova_hra') }}">
 		<input type="text" name="nazev" placeholder="Zadej název hry">
         <input type="number" name="pocet_hracu" placeholder="Počet hráčů">
         <input type="text" name="zanr" placeholder="Žánr">

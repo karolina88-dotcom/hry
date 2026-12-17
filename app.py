@@ -7,7 +7,7 @@ Spuštění:
 import sqlite3
 from pathlib import Path
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 DATABAZE = Path(__file__).parent / "databaze.db"
@@ -31,6 +31,7 @@ def index():
     db.close()
     return render_template("index.html", hry=hry)
 
+@app.route("/nova-hra", methods=["POST"])
 def nova_hra():
     if request.method == "POST":
         nazev = request.form.get("nazev")
@@ -45,6 +46,9 @@ def nova_hra():
         )
         db.commit()
         db.close()
+        return redirect(url_for("index"))  # Přesměrování zpět na hlavní stránku
+
+
 
 @app.route("/hraci")
 def hraci():
