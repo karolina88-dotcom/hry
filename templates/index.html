@@ -12,13 +12,22 @@
     </tr>
     {% for hra in hry %}
     <tr>
+    
         <td><a href="{{ url_for('hra', hra_id=hra['id']) }}">{{ hra['nazev'] }}</a></td>
         <td>{{ hra['pocet_hracu'] }}</td>
         <td>{{ hra['zanr'] }}</td>
-        <td>{% if hra['dostupnost'] %}✅ dostupná{% else %}⛔ půjčená{% endif %}</td>
+        <td>{{ hra['dostupnost'] | dostupnost }}</td>
     </tr>
     {% endfor %}
 </table>
+
+<p>Přidání nové hry</p>
+<form method="POST">
+		<input type="text" name="nazev" placeholder="Zadej název hry">
+        <input type="number" name="pocet_hracu" placeholder="Počet hráčů">
+        <input type="text" name="zanr" placeholder="Žánr">
+        <button type="submit" class="btn btn-outline-dark">Přidat hru</button>
+    </form>
 
 <p>Celkem her: {{ hry | length }}</p>
 {% endblock %}

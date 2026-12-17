@@ -22,7 +22,7 @@ def get_db():
 
 
 # ---------- Seznam: READ všech záznamů ----------
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def index():
     db = get_db()
     hry = db.execute(
@@ -31,6 +31,20 @@ def index():
     db.close()
     return render_template("index.html", hry=hry)
 
+def nova_hra():
+    if request.method == "POST":
+        nazev = request.form.get("nazev")
+        pocet_hracu = int(request.form.get("pocet_hracu"))
+        zanr = request.form.get("zanr")
+        dostupnost = 1 
+
+        db = get_db()
+        db.execute(
+            "INSERT INTO hry (nazev, pocet_hracu, zanr, dostupnost) VALUES (?, ?, ?, ?)",
+            (nazev, pocet_hracu, zanr, dostupnost)
+        )
+        db.commit()
+        db.close()
 
 @app.route("/hraci")
 def hraci():
@@ -86,6 +100,13 @@ def vypujcky():
     db.close()
     return render_template("vypujcky.html", vypujcky=radky)
 
+@app.template_filter("dostupnost")
+def format_dostupnost(dostupnost):
+
+    if dostupnost == 1:
+        return "Dostupná"
+    else:
+        return "Nedostupná"
 
 if __name__ == "__main__":
     app.run(debug=True)
